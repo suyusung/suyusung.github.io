@@ -1,0 +1,10 @@
+{
+  "counted_through": "2026-12-26",
+  "packages": ["arm", "mi", "migui", "R2jags"],
+  "totals": {
+    "arm": 5118373,
+    "mi": 2979340,
+    "migui": 49895,
+    "R2jags": 1016420
+  }
+}
