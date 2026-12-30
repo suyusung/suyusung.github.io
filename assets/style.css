@@ -81,13 +81,13 @@ p.affil { margin: 0 0 1.2rem; color: var(--muted); font-size: .95rem; }
 /* ---------- link buttons ---------- */
 ul.linkbtns { list-style: none; margin: 1.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .65rem; }
 ul.linkbtns a {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .52rem .95rem; border: 1px solid var(--line); border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .55rem; border: 1px solid var(--line); border-radius: 999px;
   text-decoration: none; color: var(--ink); font-size: .92rem; background: var(--card);
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 ul.linkbtns a:hover { border-color: var(--accent); box-shadow: 0 1px 6px var(--accent-soft); transform: translateY(-1px); }
-ul.linkbtns img { width: 18px; height: 18px; }
+ul.linkbtns img { width: 20px; height: 20px; }
 
 /* ---------- pages ---------- */
 .pagehead { padding: 3rem 0 .4rem; }
