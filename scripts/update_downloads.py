@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Update cumulative CRAN download totals in stats.json and packages.html.
+"""Keep stats.json as a precise daily log of cumulative CRAN downloads.
 
-Fetches per-day counts (last 30 days) from cranlogs and merges every day
-later than `counted_through` into the stored totals. Idempotent: re-running
-with the same data changes nothing. Exits 0 with no changes on API trouble.
+The public page shows live cranlogs badges; this log preserves exact totals
+(rounded away by the badges) in case the badge endpoints die — one already
+has on r-pkg.org. Fetches per-day counts (last 30 days) from cranlogs and
+merges every day later than `counted_through` into the stored totals.
+Idempotent: re-running with the same data changes nothing. Exits 0 with no
+changes on API trouble.
 """
 import json
-import re
 import sys
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATS = ROOT / "stats.json"
-PAGE = ROOT / "packages.html"
 API = "https://cranlogs.r-pkg.org/downloads/daily/last-month/{pkgs}"
 
 
@@ -52,23 +53,6 @@ def main():
         return 0
 
     STATS.write_text(json.dumps(stats, indent=2) + "\n")
-
-    html = PAGE.read_text()
-    for pkg, total in stats["totals"].items():
-        pattern = rf'(<span class="num" id="dl-{re.escape(pkg)}">)[\d,]+(</span>)'
-        html, n = re.subn(pattern, rf"\g<1>{total:,}\g<2>", html)
-        if n != 1:
-            print(f"error: expected 1 match for dl-{pkg}, got {n}", file=sys.stderr)
-            return 1
-    html, n = re.subn(
-        r'(<span id="stats-through">)[^<]*(</span>)',
-        rf"\g<1>{max_day}\g<2>",
-        html,
-    )
-    if n != 1:
-        print(f"error: stats-through matches: {n}", file=sys.stderr)
-        return 1
-    PAGE.write_text(html)
     changed = [p for p in stats["totals"] if stats["totals"][p] != before.get(p)]
     print(f"updated totals: {', '.join(changed) or 'none'}; through {max_day}")
     return 0

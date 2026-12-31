@@ -135,6 +135,9 @@ code { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, m
 .pkg h3 a:hover { color: var(--accent); }
 .pkg .desc { margin: 0; color: var(--muted); font-size: .93rem; }
 .pkg .stat { text-align: right; }
+.pkg .stat.badges { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+.pkg .stat.badges a { display: block; line-height: 0; }
+.pkg .stat.badges img { height: 20px; width: auto; }
 .pkg .num {
   font-size: 1.55rem; font-weight: 600; font-variant-numeric: tabular-nums;
   color: var(--accent); line-height: 1.2;
