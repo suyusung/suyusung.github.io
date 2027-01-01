@@ -48,7 +48,7 @@ nav.bar {
 }
 nav.bar .wordmark {
   font-family: var(--serif); font-weight: 600; font-size: 1.18rem;
-  letter-spacing: -.01em; text-decoration: none; color: var(--ink);
+  letter-spacing: -.01em; text-decoration: none; color: var(--accent);
   margin-right: auto;
 }
 nav.bar a.navlink {
@@ -70,6 +70,7 @@ nav.bar a.navlink.active { color: var(--accent); border-bottom-color: var(--acce
   background: var(--surface);
 }
 h1.name {
+  color: var(--accent);
   font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 5vw, 2.6rem);
   line-height: 1.12; margin: 0 0 .3rem; letter-spacing: -.015em;
 }
@@ -96,6 +97,7 @@ ul.linkbtns img { width: 20px; height: 20px; }
 /* ---------- pages ---------- */
 .pagehead { padding: 3rem 0 .4rem; }
 .pagehead h1 {
+  color: var(--accent);
   font-family: var(--serif); font-weight: 600; font-size: 2.1rem;
   margin: 0 0 .3rem; letter-spacing: -.015em;
 }
